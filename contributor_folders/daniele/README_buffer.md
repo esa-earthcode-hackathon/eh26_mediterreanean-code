@@ -28,9 +28,23 @@ File disponibili in questa cartella:
   contorno più dettagliato, da usare come filtro spaziale o aprire in QGIS.
 - [ianos_buffer_200km.metadata.json](ianos_buffer_200km.metadata.json): parametri,
   intervallo temporale e statistiche di ciascun contorno.
-- [ianos_buffer_200km.png](ianos_buffer_200km.png): anteprima della traccia e della fascia.
+- [ianos_buffer_200km.png](ianos_buffer_200km.png): mappa panoramica della traccia e
+  della fascia con coste e terraferma del Mediterraneo.
 
 ![Traccia Ianos e fascia di 200 km](ianos_buffer_200km.png)
+
+Per rigenerare la figura con il contesto geografico:
+
+```console
+python -m pip install -r contributor_folders/daniele/requirements-plot.txt
+python contributor_folders/daniele/plot_ianos_buffer.py
+```
+
+La mappa usa Cartopy e i dati Natural Earth alla scala 1:50 milioni, scaricati
+automaticamente e conservati nella cache di Cartopy alla prima esecuzione
+(serve una connessione internet). La terraferma rimane visibile anche sotto
+la fascia semitrasparente. Il nuovo grafico sovrascrive il PNG precedente.
+Fonte cartografica: [Natural Earth tramite Cartopy](https://cartopy.readthedocs.io/stable/reference/generated/cartopy.feature.NaturalEarthFeature.html).
 
 ## Installazione ed esecuzione
 
