@@ -36,7 +36,7 @@ File disponibili in questa cartella:
 Per rigenerare la figura con il contesto geografico:
 
 ```console
-python -m pip install -r contributor_folders/daniele/requirements-plot.txt
+python -m pip install "pyproj>=3.6,<4" "shapely>=2.0,<3" "matplotlib>=3.7,<4" "cartopy>=0.22,<0.24"
 python contributor_folders/daniele/plot_ianos_buffer.py
 ```
 
@@ -52,7 +52,7 @@ Richiede Python 3.9 o successivo. Eseguire i comandi **dalla radice del reposito
 Per installare nell'ambiente Python attivo:
 
 ```console
-python -m pip install -r contributor_folders/daniele/requirements.txt
+python -m pip install "pyproj>=3.6,<4" "shapely>=2.0,<3"
 python contributor_folders/daniele/track_buffer.py contributor_folders/daniele/ianos.csv
 ```
 
