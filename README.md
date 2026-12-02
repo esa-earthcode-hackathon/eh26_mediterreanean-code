@@ -1,4 +1,4 @@
-# EarthCODE Hackathon Project Template
+# EarthCODE Hackathon Project eh26-Mediterranean-code
 
 Template for starting ESA EarthCODE Hackathon project repositories. 
 
@@ -25,24 +25,26 @@ preserve relative paths, but the dataset does not need to be added to git/GitHub
 You can start with a simple structure and as you progress you can refine it to contain more components. [Here](https://cookiecutter-data-science.drivendata.org/#directory-structure) is an example of a more elaborate structure for a data science project.
 
 ## Project Name
-
+Air-sea interactions of extreme events in Mediterranean Sea
 ## One-line Description
-
+Investigating how a Medicane impacts the ocean variables such as temperature, salinity, phytoplankton, eddies, winds, ...
 ## Collaborators
 
 | Name                | Role                |
 |---------------------|---------------------|
-| Participant 1       |  |
-| Participant 2       |  |
-| Participant 3       |  |
+| Martin Cornille     | Lead of the project / Deep Ocean Dynamics|
+| Daniele D'armiento  | Medicanes / Atmosphere |
+| Chiara Vallortigara | Medicanes / Ocean Dynamics |
+| Christian Marchese  | Phytoplankton Dynamics|
+| Julius Pfingsten    | IT guy / Data Science|
 
 
 
 ## Planning
 
-* Initial idea: "short description"
+* Initial idea: " How does a Medicane modify upper-ocean stratification and the vertical distribution of chlorophyll, and how well can 4DMED-Sea represent the observed response?"
 * Ideation Slide: Add link
-* Slack channel: eh26_proj-name
+* Slack channel: eh26_mediterranean-code
 * Final presentation: Add link
 
 ## Background
