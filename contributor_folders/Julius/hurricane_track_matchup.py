@@ -35,7 +35,7 @@ def radius_linear(p, lat=None, p_weak=1005.0, p_strong=920.0, r_min=50.0, r_max=
 
 
 def radius_rmw(p, lat, p_env=1010.0, rmw_factor=3.0, r_min=30.0):
-    """Pressure -> Vmax (Atkinson & Holliday 1977) -> RMW (Willoughby & Rahn 2004),
+    """Pressure -> Vmax (Atkinson & Holliday 1977) -> RMW (Willoughby, Darling & Rahn 2006, eq. 7a),
     times rmw_factor. NB: RMW decreases with intensity."""
     dp = np.clip(p_env - np.asarray(p, float), 0.0, None)
     vmax_ms = 6.7 * dp ** 0.644 * 0.514444
