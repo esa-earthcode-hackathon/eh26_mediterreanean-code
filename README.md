@@ -35,7 +35,7 @@ Investigating how a Medicane affects the physical and biological structure of th
 | Martin Cornille     | Lead of the project / Deep Ocean Dynamics|
 | Daniele D'armiento  | Medicanes / Atmosphere |
 | Chiara Vallortigara | Medicanes / Ocean Dynamics |
-| Christian Marchese  | Phytoplankton Dynamics|
+| Christian Marchese  | Phytoplankton Dynamics / Biophysical Interactions|
 | Julius Pfingsten    | IT guy / Data Science|
 
 
