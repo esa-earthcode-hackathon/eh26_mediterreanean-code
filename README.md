@@ -36,7 +36,7 @@ Investigating how a Medicane affects the physical and biological structure of th
 | Daniele D'armiento  | Medicanes / Atmosphere |
 | Chiara Vallortigara | Medicanes / Ocean Dynamics |
 | Christian Marchese  | Phytoplankton Dynamics / Biophysical Interactions|
-| Julius Pfingsten    | IT guy / Data Science|
+| Julius Pfingsten    | IT / Data Science|
 
 
 ## Planning
