@@ -24,10 +24,9 @@ preserve relative paths, but the dataset does not need to be added to git/GitHub
 
 You can start with a simple structure and as you progress you can refine it to contain more components. [Here](https://cookiecutter-data-science.drivendata.org/#directory-structure) is an example of a more elaborate structure for a data science project.
 
-## Project Name
-Air-sea interactions of extreme events in Mediterranean Sea
+## Air-sea interactions of extreme events in Mediterranean Sea
 ## One-line Description
-Investigating how a Medicane impacts the ocean variables such as temperature, salinity, phytoplankton, eddies, winds, ...
+Investigating how a Medicane impacts the ocean variables such as temperature, salinity, phytoplankton, winds, ...
 ## Collaborators
 
 | Name                | Role                |
