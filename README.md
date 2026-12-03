@@ -52,7 +52,8 @@ Investigating how a Medicane affects the physical and biological structure of th
 
 
 ## Goals
-Assess the impact of Medicane Ianos (2020) in the Mediterranean Sea. We analised temperature, salinity, chlorophyll, density (derived from temperature and salinity)
+The main objective is to visualize changes in the water column, to investigate how a Medicane affects the physical and biological structure of the Mediterranean upper ocean. By combining the storm trajectory with four-dimensional fields from 4DMED-Sea, we will follow the evolution of temperature, salinity, density and chlorophyll before, during and after the event.
+
 ## Datasets
 
 ## Workflow/Roadmap
