@@ -57,10 +57,10 @@ The main objective is to visualize changes in the water column, to investigate h
 
 ## Workflow/Roadmap
 
-1. Select a Medicane → Trajectory in space and time
-2. Collecte the relevant data into a 4D box around the track
-3. Interpolation of the data along the track (to define an averaging strategy)
-4. Visualisation and analysis of the extracted data
+1. Medicane selection and trajectory definition – Select a Medicane and define its spatiotemporal trajectory.
+2. 4DMED-Sea data subsetting and integration – Select the required variables and integrate them into a single 4D datacube (longitude, latitude, depth, time) encompassing the Medicane trajectory.
+3. Along-track data extraction and spatial averaging – Map the Medicane trajectory onto the 4DMED-Sea grid and extract spatially and temporally collocated surface values and vertical profiles using a configurable horizontal averaging strategy.
+4. Data visualization and analysis – Reconstruct along-track vertical sections and investigate the physical and biogeochemical responses of the water column to the Medicane passage.
 
 ## Results/Findings
 
