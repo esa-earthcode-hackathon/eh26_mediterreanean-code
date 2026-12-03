@@ -39,19 +39,17 @@ Investigating how a Medicane affects the physical and biological structure of th
 | Julius Pfingsten    | IT / Data Science|
 
 
-## Planning
-
-* Initial idea: How does a Medicane modify upper-ocean stratification and the vertical distribution of chlorophyll, and how well can 4DMED-Sea represent the observed response?
-* Ideation Slide: https://docs.google.com/presentation/d/1YY_xgImTKLvuyaqI8rzRuZGNLsR4glvML9RRwLpvFmk/edit?slide=id.h5997efffa88e0c33_16_0#slide=id.h5997efffa88e0c33_16_0
-* Slack channel: eh26_mediterranean-code
-* Final presentation: https://docs.google.com/presentation/d/1TlZj_HaYxwzXV6lJ-JryrYf3rnilIaSuq1SILELojW8/edit?slide=id.h2889217834d62f2b_0_0#slide=id.h2889217834d62f2b_0_0
+## Context
+The project aims to investigate the impact of Mediterranean tropical-like cyclones (Medicanes) on the physical and biological structure of the upper ocean using Python and datacubes developed within the ESA-funded 4DMED-Sea project. Medicane Ianos, which affected the central Mediterranean Sea, is selected as a case study.
+High-resolution cyclone trajectory data, including longitude, latitude, atmospheric pressure, and timestamps at 5-minute intervals, will be mapped onto the 4DMED-Sea spatial grid to extract spatially and temporally collocated surface values and vertical profiles.
+By integrating the cyclone trajectory with four-dimensional oceanographic fields (longitude, latitude, depth, and time), the analysis will characterize the evolution of temperature, salinity, density, and chlorophyll-a concentration before, during, and after the Medicane passage. Particular emphasis will be placed on changes in mixed-layer depth, water-column stratification, and the vertical distribution of chlorophyll-a along the storm trajectory.
+The project will deliver a modular and reproducible Python-based workflow and an interactive visualization tool for exploring the spatiotemporal and vertical variability of the upper-ocean response to Medicanes.
 
 ## Background
-
-
+Tropical cyclones can substantially modify the vertical structure of the upper ocean through intense wind-driven mixing and upwelling, leading to mixed-layer deepening, reduced stratification, and the redistribution of heat, nutrients, and phytoplankton. Under certain conditions, nutrient entrainment into the euphotic layer can stimulate phytoplankton growth and enhance primary production. The magnitude and timing of this response depend on storm characteristics, pre-existing oceanographic conditions, and the interplay between nutrient availability and light limitation.
 
 ## Goals
-The main objective is to visualize changes in the water column, to investigate how a Medicane affects the physical and biological structure of the Mediterranean upper ocean. By combining the storm trajectory with four-dimensional fields from 4DMED-Sea, we will follow the evolution of temperature, salinity, density and chlorophyll before, during and after the event.
+The main goal is to visualize changes in the water column, to investigate how a Medicane affects the physical and biological structure of the Mediterranean upper ocean. By combining the storm trajectory with four-dimensional fields from 4DMED-Sea, we will follow the evolution of temperature, salinity, density and chlorophyll before, during and after the event.
 
 ## Datasets
 
