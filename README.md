@@ -26,7 +26,7 @@ You can start with a simple structure and as you progress you can refine it to c
 
 ## Air-sea interactions of extreme events in Mediterranean Sea
 ## One-line Description
-Investigating how a Medicane affects the physical and biological structure of the Mediterranean upper ocean. 
+Investigating how the Medicane Ianos affects the physical and biological structure of the Mediterranean upper ocean. 
 
 ## Collaborators
 
@@ -49,7 +49,7 @@ The project will deliver a modular and reproducible Python-based workflow and an
 Tropical cyclones can substantially modify the vertical structure of the upper ocean through intense wind-driven mixing and upwelling, leading to mixed-layer deepening, reduced stratification, and the redistribution of heat, nutrients, and phytoplankton. Under certain conditions, nutrient entrainment into the euphotic layer can stimulate phytoplankton growth and enhance primary production. The magnitude and timing of this response depend on storm characteristics, pre-existing oceanographic conditions, and the interplay between nutrient availability and light limitation.
 
 ## Goals
-The main goal is to visualize changes in the water column, to investigate how a Medicane affects the physical and biological structure of the Mediterranean upper ocean. By combining the storm trajectory with four-dimensional fields from 4DMED-Sea, we will follow the evolution of temperature, salinity, density and chlorophyll before, during and after the event.
+The main goal is to visualize changes in the water column, to investigate how the Medicane Ianos can affect the physical and biological structure of the Mediterranean upper ocean. By combining the storm trajectory with four-dimensional fields from 4DMED-Sea, we will follow the evolution of temperature, salinity, density and chlorophyll before, during and after the event.
 
 ## Datasets
 
