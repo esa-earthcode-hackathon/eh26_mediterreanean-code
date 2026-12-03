@@ -57,10 +57,10 @@ The main objective is to visualize changes in the water column, to investigate h
 
 ## Workflow/Roadmap
 
-Select a Medicane → Trajectory in space and time
-Collecte the relevant data into a 4D box around the track
-Interpolation of the data along the track (to define an averaging strategy)
-Visualisation and analysis of the extracted data
+1. Select a Medicane → Trajectory in space and time
+2. Collecte the relevant data into a 4D box around the track
+3. Interpolation of the data along the track (to define an averaging strategy)
+4. Visualisation and analysis of the extracted data
 
 ## Results/Findings
 
