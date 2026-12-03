@@ -39,7 +39,6 @@ Investigating how a Medicane affects the physical and biological structure of th
 | Julius Pfingsten    | IT guy / Data Science|
 
 
-
 ## Planning
 
 * Initial idea: How does a Medicane modify upper-ocean stratification and the vertical distribution of chlorophyll, and how well can 4DMED-Sea represent the observed response?
@@ -58,6 +57,10 @@ The main objective is to visualize changes in the water column, to investigate h
 
 ## Workflow/Roadmap
 
+Select a Medicane → Trajectory in space and time
+Collecte the relevant data into a 4D box around the track
+Interpolation of the data along the track (to define an averaging strategy)
+Visualisation and analysis of the extracted data
 
 ## Results/Findings
 
