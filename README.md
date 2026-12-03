@@ -45,7 +45,7 @@ High-resolution cyclone trajectory data, including longitude, latitude, atmosphe
 By integrating the cyclone trajectory with four-dimensional oceanographic fields (longitude, latitude, depth, and time), the analysis will characterize the evolution of temperature, salinity, density, and chlorophyll-a concentration before, during, and after the Medicane passage. Particular emphasis will be placed on changes in mixed-layer depth, water-column stratification, and the vertical distribution of chlorophyll-a along the storm trajectory.
 The project will deliver a modular and reproducible Python-based workflow and an interactive visualization tool for exploring the spatiotemporal and vertical variability of the upper-ocean response to Medicanes.
 
-## Background
+## Scientific Background
 Tropical cyclones can substantially modify the vertical structure of the upper ocean through intense wind-driven mixing and upwelling, leading to mixed-layer deepening, reduced stratification, and the redistribution of heat, nutrients, and phytoplankton. Under certain conditions, nutrient entrainment into the euphotic layer can stimulate phytoplankton growth and enhance primary production. The magnitude and timing of this response depend on storm characteristics, pre-existing oceanographic conditions, and the interplay between nutrient availability and light limitation.
 
 ## Goals
