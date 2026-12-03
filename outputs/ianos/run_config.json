@@ -59,16 +59,26 @@
   "SAVE_FIGURES": true,
   "FIG_DPI": 150,
   "DISPLAY_MAX_FIGURES": 4,
-  "SAVE_ALL_PIXEL_FIGURES": true,
+  "SAVE_ALL_PIXEL_FIGURES": false,
   "STATIC_VARIABLES": [
     "temperature",
     "salinity",
     "density",
     "chlorophyll"
   ],
-  "USE_SYNTHETIC_DATA": false,
+  "HOVMOLLER_DEPTHS_M": [
+    3,
+    30,
+    50,
+    100
+  ],
+  "HOVMOLLER_VARIABLES": [
+    "temperature",
+    "salinity",
+    "density",
+    "chlorophyll"
+  ],
   "DASK_NUM_WORKERS": 16,
-  "RUN_TAG": "ianos",
   "OUTPUT_DIR": "outputs/ianos",
   "FIG_DIR": "outputs/ianos/figures",
   "K_MAX": 2

@@ -95,10 +95,7 @@ def _limits(along, var, log):
 def build_dashboard(output_dir, title=None):
     along, maps, track, mask = load_products(output_dir)
     storm = along.attrs.get("title", "Medicane").split(":")[0].replace("Medicane ", "")
-    synthetic = bool(int(along.attrs.get("synthetic_test_data", 0)))
     title = title or f"Medicane {storm} - ocean response explorer (ESA 4DMED-Sea)"
-    if synthetic:
-        title += "  [SYNTHETIC TEST DATA - not real]"
 
     days = pd.DatetimeIndex(along.time.values)
     day_labels = [d.strftime("%Y-%m-%d") for d in days]
@@ -311,7 +308,7 @@ def build_dashboard(output_dir, title=None):
         pn.Card(s2, title="Time evolution of the selected pixel", collapsible=True),
         pn.Card(s3, title="Vertical sections along the track - each profile at its passage day", collapsible=True),
     )
-    header = pn.pane.Markdown(f"## {title}", styles={"color": "#b00" if synthetic else "inherit"})
+    header = pn.pane.Markdown(f"## {title}")
     return pn.Column(header, pn.Row(pn.Column(dashboard_card, levels_card), sections_card))
 
 

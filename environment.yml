@@ -21,6 +21,3 @@ dependencies:
   - jupyterlab
   - ipykernel
   - jupyter_bokeh
-  - pip
-  - pip:
-      - global-land-mask   # only used by synthetic_cube.py (offline test mode)
