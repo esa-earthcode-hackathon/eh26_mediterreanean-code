@@ -52,6 +52,7 @@ Tropical cyclones can substantially modify the vertical structure of the upper o
 The main goal is to visualize changes in the water column, to investigate how the Medicane Ianos can affect the physical and biological structure of the Mediterranean upper ocean. By combining the storm trajectory with four-dimensional fields from 4DMED-Sea, we will follow the evolution of temperature, salinity, density and chlorophyll before, during and after the event.
 
 ## Datasets
+Data will be obtained from the ESA-funded project 4DMED-Sea, with datasets accessible through the following link: https://opensciencedata.esa.int/products/4dmed-t-s-geo-a-150/collection .
 
 ## Workflow/Roadmap
 
