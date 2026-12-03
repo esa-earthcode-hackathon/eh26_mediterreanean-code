@@ -42,15 +42,15 @@ Investigating how a Medicane impacts the ocean variables such as temperature, sa
 
 ## Planning
 
-* Initial idea: " How does a Medicane modify upper-ocean stratification and the vertical distribution of chlorophyll, and how well can 4DMED-Sea represent the observed response?"
-* Ideation Slide: Add link
+* Initial idea: How does a Medicane modify upper-ocean stratification and the vertical distribution of chlorophyll, and how well can 4DMED-Sea represent the observed response?
+* Ideation Slide: https://docs.google.com/presentation/d/1YY_xgImTKLvuyaqI8rzRuZGNLsR4glvML9RRwLpvFmk/edit?slide=id.h5997efffa88e0c33_16_0#slide=id.h5997efffa88e0c33_16_0
 * Slack channel: eh26_mediterranean-code
-* Final presentation: Add link
+* Final presentation: https://docs.google.com/presentation/d/1TlZj_HaYxwzXV6lJ-JryrYf3rnilIaSuq1SILELojW8/edit?slide=id.h2889217834d62f2b_0_0#slide=id.h2889217834d62f2b_0_0
 
 ## Background
 
 ## Goals
-
+Assess the impact of Medicane Ianos (2020) in the Mediterranean Sea. We analised temperature, salinity, chlorophyll, density (derived from temperature and salinity)
 ## Datasets
 
 ## Workflow/Roadmap
