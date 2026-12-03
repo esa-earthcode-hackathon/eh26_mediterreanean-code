@@ -1,0 +1,26 @@
+name: medicane
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.11
+  - numpy
+  - pandas
+  - scipy
+  - xarray>=2024.6
+  - dask
+  - zarr>=2.17
+  - fsspec
+  - aiohttp
+  - requests
+  - netcdf4
+  - matplotlib>=3.8
+  - cmocean
+  - panel>=1.4
+  - holoviews>=1.19
+  - bokeh>=3.4
+  - jupyterlab
+  - ipykernel
+  - jupyter_bokeh
+  - pip
+  - pip:
+      - global-land-mask   # only used by synthetic_cube.py (offline test mode)
