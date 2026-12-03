@@ -26,7 +26,8 @@ You can start with a simple structure and as you progress you can refine it to c
 
 ## Air-sea interactions of extreme events in Mediterranean Sea
 ## One-line Description
-Investigating how a Medicane impacts the ocean variables such as temperature, salinity, phytoplankton, winds, ...
+Investigating how a Medicane affects the physical and biological structure of the Mediterranean upper ocean. 
+
 ## Collaborators
 
 | Name                | Role                |
@@ -48,11 +49,14 @@ Investigating how a Medicane impacts the ocean variables such as temperature, sa
 
 ## Background
 
+
+
 ## Goals
 Assess the impact of Medicane Ianos (2020) in the Mediterranean Sea. We analised temperature, salinity, chlorophyll, density (derived from temperature and salinity)
 ## Datasets
 
 ## Workflow/Roadmap
+
 
 ## Results/Findings
 
