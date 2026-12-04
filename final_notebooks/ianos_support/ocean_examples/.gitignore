@@ -1,0 +1,5 @@
+data/
+__pycache__/
+.venv/
+video_frame_*.png
+video_render*.log
