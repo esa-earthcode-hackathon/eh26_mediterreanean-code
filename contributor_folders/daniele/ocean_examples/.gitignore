@@ -1,5 +1,6 @@
 .venv/
 __pycache__/
-data/*.nc
+data/
 video_render.log
+data/video_render*.log
 video_frame_*.png

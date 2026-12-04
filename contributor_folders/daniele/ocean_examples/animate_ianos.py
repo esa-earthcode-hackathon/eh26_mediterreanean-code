@@ -28,6 +28,45 @@ DURATION_SECONDS = 12
 HOLD_FRAMES = 6
 TEMPERATURE_LIMITS = (13, 30)
 HEAT_CHANGE_LIMITS = (-400, 400)
+DELTA_DEPTHS = [1, 3, 5, 7, 10, 13]
+DEPTH_STRIDE = 1
+
+
+def delta_temperature(ds, mode):
+    """Pointwise daily differences at six exact native depths."""
+    temperature = ds.to.sel(depth=DELTA_DEPTHS)
+    if mode == "initial":
+        reference = temperature.isel(time=0, drop=True)
+    elif mode == "daily":
+        # The first displayed day also needs a real preceding field, not zeros.
+        extra_path = ROOT / "data" / "ianos_temperature_3days.nc"
+        with xr.open_dataset(extra_path, engine="h5netcdf") as extra:
+            previous_day = extra.to.sel(time=ds.time.values[0] - np.timedelta64(1, "D"), depth=DELTA_DEPTHS).load()
+        extended = xr.concat([previous_day.expand_dims(time=[previous_day.time.values]), temperature], dim="time")
+        reference = extended.sel(time=ds.time.values-np.timedelta64(1, "D"))
+        # Compare the same physical cell and depth; avoid timestamp alignment.
+        reference = reference.assign_coords(time=ds.time)
+    else:
+        raise ValueError(f"Unknown delta mode: {mode}")
+    result = temperature - reference
+    result.attrs = {"units": "degrees_C", "formula": "T(t)-T(t-24h)" if mode == "daily" else "T(t)-T(initial)"}
+    # Validate direct numeric differences, including missing-value propagation.
+    np.testing.assert_array_equal(result.values, temperature.values-reference.values)
+    if mode == "initial":
+        valid = np.isfinite(temperature.isel(time=0))
+        assert np.all(result.isel(time=0).values[valid.values] == 0)
+    return result
+
+
+def common_delta_limits(ds, geometry):
+    x, y = np.meshgrid(ds.longitude, ds.latitude)
+    inside = shapely.contains_xy(geometry, x, y)
+    extremes = []
+    for mode in ["daily", "initial"]:
+        values = delta_temperature(ds, mode).values
+        extremes.append(float(np.nanmax(np.abs(values[:, :, inside]))))
+    bound = max(.5, np.ceil(max(extremes)*2)/2)
+    return (-float(bound), float(bound))
 
 
 def read_observations():
@@ -77,11 +116,20 @@ def daily_sample(times, offline):
     return xr.load_dataset(path, engine="h5netcdf")
 
 
-def fields_for_video(ds, geometry):
-    upper = layer_heat(ds.to, 1, 50)
-    deep = layer_heat(ds.to, 50, 150)
-    fields = [ds.to.sel(depth=1), ds.to.sel(depth=104),
-              upper - upper.isel(time=0), deep - deep.isel(time=0)]
+def fields_for_video(ds, geometry, first_four_depths=False, delta_mode=None):
+    if delta_mode:
+        delta = delta_temperature(ds, delta_mode)
+        fields = [delta.sel(depth=depth) for depth in DELTA_DEPTHS]
+    elif first_four_depths:
+        # Exact source levels only: no depth interpolation, mean or integral.
+        depths = ds.depth.values[:4]
+        np.testing.assert_array_equal(depths, [1, 3, 5, 7])
+        fields = [ds.to.sel(depth=depth) for depth in depths]
+    else:
+        upper = layer_heat(ds.to, 1, 50)
+        deep = layer_heat(ds.to, 50, 150)
+        fields = [ds.to.sel(depth=1), ds.to.sel(depth=104),
+                  upper - upper.isel(time=0), deep - deep.isel(time=0)]
     x, y = np.meshgrid(ds.longitude, ds.latitude)
     inside = xr.DataArray(
         shapely.contains_xy(geometry, x, y),
@@ -90,21 +138,39 @@ def fields_for_video(ds, geometry):
     )
     fields = [field.where(inside) for field in fields]
     assert all(field.sizes["time"] == 5 for field in fields)
-    assert float(abs(fields[2].isel(time=0)).max()) == 0
-    assert float(abs(fields[3].isel(time=0)).max()) == 0
+    if delta_mode:
+        for field in fields:
+            assert field.sizes["time"] == ds.sizes["time"]
+    elif first_four_depths:
+        for field in fields:
+            np.testing.assert_array_equal(field.values, ds.to.sel(depth=float(field.depth)).where(inside).values)
+    else:
+        assert float(abs(fields[2].isel(time=0)).max()) == 0
+        assert float(abs(fields[3].isel(time=0)).max()) == 0
     return fields
 
 
-def video_figure(ds, fields, lons, lats, geometry):
-    fig, grid = plt.subplots(2, 2, figsize=(16, 9), dpi=120,
+def video_figure(ds, fields, lons, lats, geometry, first_four_depths=False, delta_mode=None, delta_limits=None, minimal_english=False):
+    fig, grid = plt.subplots(2, 3 if delta_mode else 2, figsize=(16, 9), dpi=120,
                              subplot_kw={"projection": CRS})
     fig.subplots_adjust(left=0.035, right=0.975, top=0.855, bottom=0.13,
                         hspace=0.32, wspace=0.10)
+    if minimal_english:
+        fig.subplots_adjust(left=0.035, right=0.975, top=0.89, bottom=0.045,
+                            hspace=0.32, wspace=0.10)
     fig.patch.set_facecolor("#f6f8fa")
     titles = ["Temperatura a 1 m · prossima alla superficie", "Temperatura a 104 m",
               "Variazione del calore stimato · strato 1–50 m",
               "Variazione del calore stimato · strato 50–150 m"]
     norms = [(*TEMPERATURE_LIMITS, "turbo")] * 2 + [(*HEAT_CHANGE_LIMITS, "RdBu_r")] * 2
+    if first_four_depths:
+        titles = [f"Temperatura a {float(field.depth):g} m · livello originale" for field in fields]
+        norms = [(*TEMPERATURE_LIMITS, "turbo")] * 4
+    if delta_mode:
+        titles = [f"ΔT a {float(field.depth):g} m · livello originale" for field in fields]
+        norms = [(*delta_limits, "RdBu_r")] * 6
+    if minimal_english:
+        titles = [f"{float(field.depth):g} m" for field in fields]
     meshes, moving = [], []
     for i, ax in enumerate(grid.flat):
         ax.set_extent([11.8, 25.8, 30.1, 41.3], crs=CRS)
@@ -122,7 +188,11 @@ def video_figure(ds, fields, lons, lats, geometry):
                               xlocs=[12, 16, 20, 24, 28], ylocs=[32, 36, 40])
         labels.top_labels = labels.right_labels = False
         labels.xlabel_style = labels.ylabel_style = {"size": 7}
-        colour_label = "Temperatura (°C)" if i < 2 else "ΔH dal 14 settembre, 12 UTC (MJ/m²)"
+        colour_label = "Temperatura (°C)" if first_four_depths or i < 2 else "ΔH dal 14 settembre, 12 UTC (MJ/m²)"
+        if delta_mode:
+            colour_label = "ΔT (°C) · blu: raffreddamento, rosso: riscaldamento"
+        if minimal_english:
+            colour_label = "°C"
         bar = fig.colorbar(mesh, ax=ax, orientation="horizontal", fraction=0.045, pad=0.055,
                            shrink=0.8, extend="both")
         bar.set_label(colour_label, fontsize=8)
@@ -132,23 +202,36 @@ def video_figure(ds, fields, lons, lats, geometry):
         center, = ax.plot([], [], marker="o", markersize=6.5, markeredgecolor="white",
                            markeredgewidth=1.3, color="#bd1735", transform=CRS, animated=True)
         moving.append((ax, trail, center))
-    fig.text(0.055, 0.966, "Ianos | evoluzione lungo l'intera traccia", fontsize=20,
+    heading = "Ianos | temperatura ai primi quattro livelli: 1, 3, 5 e 7 m" if first_four_depths else "Ianos | evoluzione lungo l'intera traccia"
+    if delta_mode:
+        reference_label = "giorno precedente" if delta_mode == "daily" else str(ds.time.values[0].astype("datetime64[m]")).replace("T", " ") + " UTC"
+        heading = f"Ianos | ΔT rispetto al {reference_label} · sei livelli separati"
+    if minimal_english:
+        heading = ("Ianos | ΔT from previous day" if delta_mode == "daily" else
+                   "Ianos | ΔT from " + str(ds.time.values[0].astype("datetime64[m]")).replace("T", " ") + " UTC")
+    fig.text(0.055, 0.966, heading, fontsize=18 if delta_mode else 20,
              weight="bold", color="#1c343f", va="top")
     track_label = fig.text(0.055, 0.914, "", fontsize=11, color="#1c343f", animated=True)
     ocean_label = fig.text(0.52, 0.914, "", fontsize=11, color="#1c343f", animated=True)
-    fig.legend(handles=[
+    if not minimal_english:
+        fig.legend(handles=[
         Line2D([], [], color="#bd1735", marker="o", markersize=4, label="Centro e traccia percorsa"),
         Line2D([], [], color="#2d3d44", label="Fascia complessiva di 200 km"),
         Line2D([], [], color="#454e57", linestyle="--", label="Traccia completa di riferimento"),
-    ], loc="lower center", bbox_to_anchor=(0.5, 0.056), ncol=3, frameon=False, fontsize=9)
-    fig.text(0.055, 0.044, "Traccia: un punto ogni 5 min. Oceano: un campo ogni 24 h, mantenuto fino al successivo; nessuna interpolazione temporale.", fontsize=9, color="#526774")
-    fig.text(0.055, 0.023, "4DMED-SEA · griglia ~1/24° · ΔH stimato con ρ=1025 kg/m³ e cₚ=3990 J/(kg K) · coste Natural Earth", fontsize=8, color="#647581")
+        ], loc="lower center", bbox_to_anchor=(0.5, 0.056), ncol=3, frameon=False, fontsize=9)
+        fig.text(0.055, 0.044, "Traccia: un punto ogni 5 min. Oceano: un campo ogni 24 h, mantenuto fino al successivo; nessuna interpolazione temporale.", fontsize=9, color="#526774")
+    footer = ("4DMED-SEA · griglia originale ~1/24° · livelli separati, nessuna media verticale o spaziale · timestamp oceanico nominale · coste Natural Earth"
+              if first_four_depths else "4DMED-SEA · griglia ~1/24° · ΔH stimato con ρ=1025 kg/m³ e cₚ=3990 J/(kg K) · coste Natural Earth")
+    if delta_mode:
+        footer = "4DMED-SEA · differenze nella stessa cella e profondità · nessuna media verticale o spaziale · timestamp nominali · coste Natural Earth"
+    if not minimal_english:
+        fig.text(0.055, 0.023, footer, fontsize=8, color="#647581")
     return fig, meshes, moving, track_label, ocean_label
 
 
-def render(ds, times, lons, lats, ffmpeg):
+def render(ds, times, lons, lats, ffmpeg, first_four_depths=False, delta_mode=None, delta_limits=None, minimal_english=False):
     geometry = load_geometry()
-    fields = fields_for_video(ds, geometry)
+    fields = fields_for_video(ds, geometry, first_four_depths, delta_mode)
     ocean_indices = np.searchsorted(ds.time.values, times, side="right") - 1
     if (ocean_indices < 0).any():
         raise ValueError("No ocean field precedes the first track timestamp.")
@@ -161,9 +244,16 @@ def render(ds, times, lons, lats, ffmpeg):
     # Retain the exact midpoint observation for the existing preview artifact.
     sampled[np.argmin(abs(sampled - len(times) // 2))] = len(times) // 2
     indices = [0] * HOLD_FRAMES + sampled.tolist() + [len(times) - 1] * HOLD_FRAMES
-    fig, meshes, moving, track_label, ocean_label = video_figure(ds, fields, lons, lats, geometry)
+    fig, meshes, moving, track_label, ocean_label = video_figure(ds, fields, lons, lats, geometry, first_four_depths, delta_mode, delta_limits, minimal_english)
     width, height = fig.canvas.get_width_height()
-    path = ROOT / "ianos_4dmed_evolution.mp4"
+    suffix = "_first_four_depths" if first_four_depths else ""
+    if delta_mode:
+        suffix = f"_delta_{delta_mode}_six_depths"
+        if DEPTH_STRIDE != 1:
+            suffix += f"_stride{DEPTH_STRIDE}"
+        if minimal_english:
+            suffix += "_en"
+    path = ROOT / f"ianos_4dmed_evolution{suffix}.mp4"
     command = [ffmpeg, "-y", "-loglevel", "warning", "-f", "rawvideo", "-vcodec", "rawvideo",
                "-pix_fmt", "rgba", "-s", f"{width}x{height}", "-r", str(FPS), "-i", "-",
                "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -172,7 +262,8 @@ def render(ds, times, lons, lats, ffmpeg):
     preview_indices = {0, len(times) // 2, len(times) - 1}
     previews_saved, manifest_rows = set(), []
     previous_ocean = None
-    with (ROOT / "video_render.log").open("w", encoding="utf-8") as log:
+    log_path = ROOT / (f"data/video_render{suffix}.log" if suffix else "video_render.log")
+    with log_path.open("w", encoding="utf-8") as log:
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stderr=log)
         try:
             for frame, index in enumerate(indices):
@@ -193,18 +284,25 @@ def render(ds, times, lons, lats, ffmpeg):
                 track_time = str(times[index].astype("datetime64[m]")).replace("T", " ")
                 ocean_time = str(ds.time.values[ocean_index].astype("datetime64[m]")).replace("T", " ")
                 track_label.set_text(f"Traccia: {track_time} UTC  ·  punto {index + 1}/{len(times)}")
-                ocean_label.set_text(f"Campo oceanico: {ocean_time} UTC  ·  {ocean_index + 1}/{len(ds.time)}")
+                ocean_heading = "Campo nominale" if first_four_depths or delta_mode else "Campo oceanico"
+                ocean_label.set_text(f"{ocean_heading}: {ocean_time} UTC  ·  {ocean_index + 1}/{len(ds.time)}")
+                if minimal_english:
+                    track_label.set_text("")
+                    ocean_label.set_text("")
                 fig.draw_artist(track_label)
                 fig.draw_artist(ocean_label)
                 rgba = np.asarray(fig.canvas.buffer_rgba())
                 process.stdin.write(rgba.tobytes())
                 if index in preview_indices and index not in previews_saved:
-                    Image.fromarray(rgba).convert("RGB").save(ROOT / f"video_frame_{index:04d}.png")
+                    Image.fromarray(rgba).convert("RGB").save(ROOT / f"video_frame{suffix}_{index:04d}.png")
                     previews_saved.add(index)
                 manifest_rows.append({"frame": frame, "video_seconds": frame / FPS,
                                       "track_point": index, "track_time_utc": track_time,
                                       "ocean_time_utc": ocean_time,
                                       "longitude": float(lons[index]), "latitude": float(lats[index])})
+                if delta_mode:
+                    reference = ds.time.values[ocean_index]-np.timedelta64(1,"D") if delta_mode == "daily" else ds.time.values[0]
+                    manifest_rows[-1]["reference_time_utc"] = str(reference.astype("datetime64[m]"))
                 if frame % 200 == 0:
                     print(f"Encoded {frame + 1}/{len(indices)} frames", flush=True)
         finally:
@@ -212,8 +310,8 @@ def render(ds, times, lons, lats, ffmpeg):
             code = process.wait()
             plt.close(fig)
         if code:
-            raise RuntimeError(f"ffmpeg exited {code}; see video_render.log")
-    with (ROOT / "video_frames.csv").open("w", encoding="utf-8", newline="") as handle:
+            raise RuntimeError(f"ffmpeg exited {code}; see {log_path}")
+    with (ROOT / f"video_frames{suffix}.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=manifest_rows[0].keys())
         writer.writeheader()
         writer.writerows(manifest_rows)
@@ -234,22 +332,70 @@ def render(ds, times, lons, lats, ffmpeg):
         "heat_method": "Same approximate layer integrals as README.md; rho=1025, cp=3990. Differences from 14 September 12 UTC.",
         "source_url": ds.attrs["source_url"], "hold_frames_at_each_end": HOLD_FRAMES,
     }
-    save_json(ROOT / "video_manifest.json", metadata)
+    if first_four_depths:
+        metadata["colorbar_limits"] = {"temperature_degC": list(TEMPERATURE_LIMITS)}
+        metadata["depths_m"] = [float(field.depth) for field in fields]
+        metadata["variable"] = "to"
+        metadata["vertical_policy"] = "Exact native levels 1, 3, 5, 7 m shown separately. No vertical interpolation, averaging or integration."
+        metadata["spatial_policy"] = "Native grid values masked to fixed union of 200 km buffers along full track. No spatial aggregation. No moving circle."
+        metadata["timestamp_note"] = "Nominal daily field timestamps; acquisition time and temporal representativeness not established. Holding fields until next nominal timestamp is a display convention."
+        metadata.pop("heat_reference_utc")
+        metadata.pop("heat_method")
+    if delta_mode:
+        metadata["colorbar_limits"] = {"delta_temperature_degC": list(delta_limits)}
+        metadata["depths_m"] = DELTA_DEPTHS
+        metadata["variable"] = "delta_temperature"
+        metadata["delta_formula"] = "T(t)-T(t-24h)" if delta_mode == "daily" else "T(t)-T(initial)"
+        metadata["reference_times_utc"] = [str(t-np.timedelta64(1,"D") if delta_mode == "daily" else ds.time.values[0]) for t in ds.time.values]
+        metadata["vertical_policy"] = "Exact native levels selected by index stride; no vertical averaging, integration or interpolation"
+        metadata["depth_index_stride"] = DEPTH_STRIDE
+        metadata["presentation"] = ("English main title, depth and colorbar units only; no subtitles, date annotations, descriptions or legend"
+                                    if minimal_english else "Annotated Italian layout")
+        metadata["spatial_policy"] = "Pointwise differences on original grid at identical cell and depth, masked to fixed union of 200 km buffers; no spatial aggregation or moving circle"
+        metadata["timestamp_note"] = "Nominal daily timestamps; field holding is a display convention, not a verified acquisition time"
+        metadata["initial_reference_policy"] = "Latest nominal field not after track start (14 September 2020 12 UTC). Daily-difference mode additionally uses 13 September 12 UTC for its first field."
+        metadata["color_scale_policy"] = "Same symmetric scale in both videos, rounded outward to nearest 0.5 degC to cover all finite values at all six depths inside ROI"
+        metadata["finite_field_ranges_degC"] = [[float(field.min()), float(field.max())] for field in fields]
+        metadata.pop("heat_reference_utc", None)
+        metadata.pop("heat_method", None)
+    save_json(ROOT / f"video_manifest{suffix}.json", metadata)
     print(json.dumps(metadata, indent=2), flush=True)
 
 
 def main():
+    global DELTA_DEPTHS, DEPTH_STRIDE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Require existing daily NetCDF; coastlines must also be cached.")
     parser.add_argument("--download-only", action="store_true")
+    parser.add_argument("--first-four-depths", action="store_true", help="Four temperature panels at native 1, 3, 5, 7 m; separate video, no layer integrals")
+    parser.add_argument("--delta-mode", choices=["daily", "initial", "both"], help="Six native levels; difference from preceding day or fixed initial field, or create both videos")
+    parser.add_argument("--depth-stride", type=int, default=1, help="Index stride for six native depths in delta videos")
+    parser.add_argument("--minimal-english", action="store_true", help="English main title; keep depth and colorbar units, remove other text")
     args = parser.parse_args()
+    if args.first_four_depths and args.delta_mode:
+        parser.error("Choose either --first-four-depths or --delta-mode")
+    if args.depth_stride < 1:
+        parser.error("--depth-stride must be positive")
+    if (args.depth_stride != 1 or args.minimal_english) and not args.delta_mode:
+        parser.error("--depth-stride and --minimal-english require --delta-mode")
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg and not args.download_only:
         parser.error("ffmpeg is required on PATH to create the MP4")
     times, lons, lats = read_observations()
     ds = daily_sample(times, args.offline)
+    if args.delta_mode:
+        DEPTH_STRIDE = args.depth_stride
+        DELTA_DEPTHS = ds.depth.values[::DEPTH_STRIDE][:6].astype(float).tolist()
+        if len(DELTA_DEPTHS) != 6:
+            parser.error("Stride does not leave six available native depths")
     if not args.download_only:
-        render(ds, times, lons, lats, ffmpeg)
+        if args.delta_mode:
+            limits = common_delta_limits(ds, load_geometry())
+            modes = ["daily", "initial"] if args.delta_mode == "both" else [args.delta_mode]
+            for mode in modes:
+                render(ds, times, lons, lats, ffmpeg, delta_mode=mode, delta_limits=limits, minimal_english=args.minimal_english)
+        else:
+            render(ds, times, lons, lats, ffmpeg, args.first_four_depths)
 
 
 if __name__ == "__main__":

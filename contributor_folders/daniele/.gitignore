@@ -1,2 +1,6 @@
 # Keep local dependency lists out of this contribution.
 requirements*
+# Downloadable CL7 input; regenerated from the public Ifremer parquet.
+/ianos_CL7_full_track.csv
+# Local reference publication, not needed by the reproducible video pipeline.
+/1-s2.0-S0169809525008269-main.pdf
