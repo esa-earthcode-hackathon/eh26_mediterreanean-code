@@ -2,14 +2,10 @@
 
 ## Folder Structure
 
-* `contributor_folders` (optional) Each contributor can make a folder here and 
-push their work here during the week. This will allow everyone to see each others work but prevent any merge conflicts. It is good if participants are new to collaborative coding.
-* `final_notebooks` When the team develops shared final notebooks, they 
-can be shared here. Make sure to communicate so that you limit merge conflicts.
-* `scripts` Shared scripts or functions can be added here.
-* `data` Shared dataset can be shared here. Note, do not put large datasets on GitHub. Speak to the organizers if you 
-need to share large datasets. Each team member can have a version of the dataset locally in the same folder to 
-preserve relative paths, but the dataset does not need to be added to git/GitHub (you can use `.gitignore`).
+* `final_notebooks` When the team develops shared final notebooks, they can be shared here
+* `figures` Figures created along the way and used for the presentation are stored here.
+* `outputs` Folder where the final notebook is saving results and figures. 
+* `data` Shared dataset can be shared here. Here we added low resolution (1h) and high resolution track points of Ianos as csv. 
 
 You can start with a simple structure and as you progress you can refine it to contain more components. [Here](https://cookiecutter-data-science.drivendata.org/#directory-structure) is an example of a more elaborate structure for a data science project.  
 
@@ -57,12 +53,12 @@ Physical and biogeochemical variables were obtained from the ESA-funded project 
 4. Data visualization and analysis – Reconstruct along-track vertical sections and investigate the physical and biogeochemical responses of the water column to the Medicane passage.
 
 ## Results/Findings
-- our study shows a different way of analysing Medicane Ianos impact using 4DMedSea datacube
+- Our study shows a different way of analysing Medicane Ianos impact using 4DMedSea datacube
 - Mediterranean sea surface temperature response that is observed agrees with what is generally observed during the occurrence of a severe storm: surface cooling and subsurface warming
 - Biomass increases at the surface (indexed by chlorophyll-a) as a consequence of water column mixing and increase in nutrient availability  
 
-- the use of AI tools helped obtain faster results but still needs some fine tuning and supervision to what concerns generating outputs (both code and visualization)
-- the study of other variables in the datacube would help better understand the relationship between Medicanes occurrence and stability of the water column, or eddies, or cyclone intensification, …
+- The use of AI tools helped obtain faster results but still needs some fine tuning and supervision to what concerns generating outputs (both code and visualization)
+- The study of other variables in the datacube would help better understand the relationship between Medicanes occurrence and stability of the water column, or eddies, or cyclone intensification, …
 
 ## References
 Cyclone track from:  
