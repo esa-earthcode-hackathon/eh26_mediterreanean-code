@@ -12,7 +12,7 @@ You can start with a simple structure and as you progress you can refine it to c
 
 
 
-*DISCLAIMER*: The code was made using AI tools which provided a python code that we checked for accuracy and scientific validity.
+*DISCLAIMER*: A good part of the code was made using AI tools which provided a python code that we checked for accuracy and scientific validity.
 
 ## Air-sea interactions of extreme events in Mediterranean Sea
 ## One-line Description
@@ -58,7 +58,7 @@ Physical and biogeochemical variables were obtained from the ESA-funded project 
 - Biomass increases at the surface (indexed by chlorophyll-a) as a consequence of water column mixing and increase in nutrient availability  
 
 - The use of AI tools helped obtain faster results but still needs some fine tuning and supervision to what concerns generating outputs (both code and visualization)
-- The study of other variables in the datacube would help better understand the relationship between Medicanes occurrence and stability of the water column, or eddies, or cyclone intensification, …
+- The analysis of additional variables available in the datacube would provide a more comprehensive assessment of the interplay between Medicane occurrence and upper-ocean dynamics, enhancing our understanding of the physical and biogeochemical processes involved.
 
 ## References
 Cyclone track from:  
