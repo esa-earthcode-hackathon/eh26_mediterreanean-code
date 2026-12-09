@@ -15,13 +15,13 @@ Investigating how the Medicane Ianos affects the physical and biological structu
 
 ## Collaborators
 
-| Name                | Role                |
-|---------------------|---------------------|
-| Martin Cornille     | Lead of the project / Deep Ocean Dynamics|
-| Daniele D'armiento  | Medicanes / Atmosphere |
-| Chiara Vallortigara | Medicanes / Ocean Dynamics |
-| Christian Marchese  | Phytoplankton Dynamics / Biophysical Interactions|
-| Julius Pfingsten    | IT / Data Science|
+| Name                | Role                | Affiliations                |
+|---------------------|---------------------|-----------------------------|
+| Martin Cornille     | Lead of the project / Deep Ocean Dynamics | ESA, Earth System Science Hub
+| Daniele D'armiento  | Medicanes / Atmosphere | CNR-ISAC |
+| Chiara Vallortigara | Medicanes / Ocean Dynamics | University of Trieste and Italian National Institute of Oceanography and Geophysics (OGS) |
+| Christian Marchese  | Phytoplankton Dynamics / Biophysical Interactions| CNR-ISMAR |
+| Julius Pfingsten    | IT / Data Science| Sapienza University of Rome |
 
 
 ## Context
