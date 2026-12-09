@@ -47,7 +47,7 @@ Physical and biogeochemical variables were obtained from the ESA-funded project 
 4. Data visualization and analysis – Reconstruct along-track vertical sections and investigate the physical and biogeochemical responses of the water column to the Medicane passage.
 
 ## Results/Findings
-- Our study shows a different way of analysing Medicane Ianos impact using 4DMedSea datacube
+- Our study shows a different way of analysing Medicane Ianos impact using 4DMED-Sea datacube
 - Mediterranean sea surface temperature response that is observed agrees with what is generally observed during the occurrence of a severe storm: surface cooling and subsurface warming
 - Biomass increases at the surface (indexed by chlorophyll-a) as a consequence of water column mixing and increase in nutrient availability  
 
@@ -59,7 +59,10 @@ Cyclone track from:
 - Flaounas, E., Aragão, L., Bernini, L., Dafis, S., Doiteau, B., Flocas, H., Gray, S. L., Karwat, A., Kouroutzoglou, J., Lionello, P., Miglietta, M. M., Pantillon, F., Pasquero, C., Patlakas, P., Picornell, M. Á., Porcù, F., Priestley, M. D. K., Reale, M., Roberts, M. J., Saaroni, H., Sandler, D., Scoccimarro, E., Sprenger, M., and Ziv, B.: A composite approach to produce reference datasets for extratropical cyclone tracks: application to Mediterranean cyclones, Weather Clim. Dynam., 4, 639–661, https://doi.org/10.5194/wcd-4-639-2023, 2023  
 - D’Armiento, D.; Sebastianelli, S.; D’Adderio, L.P.; Sanò, P.; Casella, D.; Panegrossi, G. Detection and Tracking of Medicanes Through DeMeTrA Self-Supervised Vision Transformer. Remote Sens. 2026, 18, 2659. https://doi.org/10.3390/rs18162659
 
-4DSeaMed datacube:  
+Ocean‐atmosphere dynamics of Medicane Ianos:
+- Brumer, S. E., Pantillon, F., Pianezze, J., Le Péru‐Morvan, Y., Ragu‐Fonta, M., Grand, L., et al. (2026). On the tropical nature of an intense Mediterranean cyclone in the ocean‐atmosphere system. Journal of Geophysical Research: Atmospheres, 131, e2025JD046105. https://doi.org/10.1029/2025JD046105
+
+4DMED-Sea datacube:  
 - Sammartino, M., and Buongiorno Nardelli, B., 2024: ESA 4DMED-Sea - Neural network reconstruction of 3D Mediterranean bio-physical fields from surface observations at 1/24 deg [Dataset], Istituto di Scienze Marine, Consiglio Nazionale delle Ricerche (ISMAR-CNR). https://doi.org/10.25423/cmcc/4dmedsea_biophys_rep_3d
 
 Temperature response:  
