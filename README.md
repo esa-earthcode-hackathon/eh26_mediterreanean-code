@@ -5,12 +5,7 @@
 * `final_notebooks` When the team develops shared final notebooks, they can be shared here
 * `figures` Figures created along the way and used for the presentation are stored here.
 * `outputs` Folder where the final notebook is saving results and figures. 
-* `data` Shared dataset can be shared here. Here we added low resolution (1h) and high resolution track points of Ianos as csv. 
-
-You can start with a simple structure and as you progress you can refine it to contain more components. [Here](https://cookiecutter-data-science.drivendata.org/#directory-structure) is an example of a more elaborate structure for a data science project.  
-
-
-
+* `data` Shared dataset can be shared here. Here we added low resolution (1h) and high resolution (5min) track points of Ianos as csv.  
 
 *DISCLAIMER*: A good part of the code was made using AI tools which provided a python code that we checked for accuracy and scientific validity.
 
