@@ -50,9 +50,14 @@ Physical and biogeochemical variables were obtained from the ESA-funded project 
 - Our study shows a different way of analysing Medicane Ianos impact using 4DMED-Sea datacube
 - Mediterranean sea surface temperature response that is observed agrees with what is generally observed during the occurrence of a severe storm: surface cooling and subsurface warming
 - Biomass increases at the surface (indexed by chlorophyll-a) as a consequence of water column mixing and increase in nutrient availability  
-
 - The use of AI tools helped obtain faster results but still needs some fine tuning and supervision to what concerns generating outputs (both code and visualization)
 - The analysis of additional variables available in the datacube would provide a more comprehensive assessment of the interplay between Medicane occurrence and upper-ocean dynamics, enhancing our understanding of the physical and biogeochemical processes involved.
+
+## Outlooks 
+- Validation against in situ observations: comparing our results with available measurements to assess the accuracy and suitability of 4DMED-Sea for investigating ocean responses to extreme events.
+- A reusable workflow: transforming our notebook into a Common Workflow Language (CWL) workflow, allowing others to reproduce the analysis using a different storm track and time window.
+- An interactive dashboard: developing a tool to explore 4DMedSea fields along the storm track, with flexible selection of variables, dates and depths, including the evolution of vertical ocean sections.
+
 
 ## References
 Cyclone track from:  
